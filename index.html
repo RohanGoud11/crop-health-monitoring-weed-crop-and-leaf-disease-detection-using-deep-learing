@@ -1,0 +1,73 @@
+<html>
+  {% extends 'base.html' %} {% block pagetitle %} Crop,Weed & Leaf Disease
+  Detection {% endblock pagetitle %} {% block body %}
+  <div
+    style="
+      background-image: url('https://cdn.wallpapersafari.com/66/60/SchY9l.jpg');
+      background-size: cover;
+      height: 100vh;
+    "
+  >
+    <div class="container" style="height: 100%">
+      <!-- Centered heading -->
+      <div
+        class="row mb-5 text-center text-white"
+        style="padding-top: 5%; color: white"
+      >
+        <div class="col-lg-10 mx-auto">
+          <h1 class="display-4" style="font-weight: 700">
+            Crop Health Monitoring: Weed, Crop, and Leaf Disease Detection
+          </h1>
+        </div>
+      </div>
+      <!-- File upload and submit button section -->
+      <div
+        class="row justify-content-center align-items-center"
+        style="height: 50%"
+      >
+        <div class="col-md-6 text-center">
+          <div
+            class="p-4 bg-dark shadow rounded-lg"
+            style="opacity: 0.85; color: white"
+          >
+            <form action="/submit" method="POST" enctype="multipart/form-data">
+              <div class="custom-file overflow-hidden mb-3">
+                <input type="file" id="actual-btn" hidden name="image" />
+                <label
+                  for="actual-btn"
+                  style="
+                    color: black;
+                    font-weight: 500;
+                    padding: 10px 20px;
+                    background-color: white;
+                    border-radius: 5px;
+                    cursor: pointer;
+                  "
+                  >Choose File</label
+                >
+                <span id="file-chosen" style="margin-left: 10px"
+                  >No file chosen</span
+                >
+              </div>
+              <center>
+                <button type="submit" class="btn btn-success mt-3">
+                  Predict Leaf Disease
+                </button>
+              </center>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const actualBtn = document.getElementById("actual-btn");
+    const fileChosen = document.getElementById("file-chosen");
+
+    actualBtn.addEventListener("change", function () {
+      fileChosen.textContent = this.files[0].name;
+    });
+  </script>
+  {% endblock body %}
+</html>
